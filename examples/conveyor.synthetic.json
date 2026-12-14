@@ -1,0 +1,123 @@
+{
+  "schema": "aegis.inventory/v1",
+  "target": "SYNTHETIC-CONVEYOR",
+  "nodes": [
+    {
+      "node_id": "target",
+      "kind": "target",
+      "label": "Synthetic training target",
+      "facet": "declared"
+    },
+    {
+      "node_id": "lab:plant",
+      "kind": "lab_site",
+      "label": "Synthetic training site",
+      "facet": "declared"
+    },
+    {
+      "node_id": "lab:production",
+      "kind": "lab_sector",
+      "label": "Production",
+      "facet": "declared"
+    },
+    {
+      "node_id": "lab:line",
+      "kind": "lab_area",
+      "label": "Line one",
+      "facet": "declared"
+    },
+    {
+      "node_id": "lab:l1-conv-m1",
+      "kind": "lab_machine",
+      "label": "Conveyor",
+      "facet": "declared"
+    },
+    {
+      "node_id": "lab:l1-conv-m1-presence1",
+      "kind": "lab_sensor",
+      "label": "Presence sensor",
+      "facet": "declared"
+    },
+    {
+      "node_id": "lab:l1-conv-m1-plc",
+      "kind": "lab_controller",
+      "label": "Controller",
+      "facet": "declared"
+    },
+    {
+      "node_id": "lab:l1-conv-m1-drive",
+      "kind": "lab_actuator",
+      "label": "Drive",
+      "facet": "declared"
+    }
+  ],
+  "relations": [
+    {
+      "source_id": "target",
+      "target_id": "lab:plant",
+      "kind": "lab_contains",
+      "facet": "declared"
+    },
+    {
+      "source_id": "lab:plant",
+      "target_id": "lab:production",
+      "kind": "lab_contains",
+      "facet": "declared"
+    },
+    {
+      "source_id": "lab:production",
+      "target_id": "lab:line",
+      "kind": "lab_contains",
+      "facet": "declared"
+    },
+    {
+      "source_id": "lab:line",
+      "target_id": "lab:l1-conv-m1",
+      "kind": "lab_contains",
+      "facet": "declared"
+    },
+    {
+      "source_id": "lab:l1-conv-m1",
+      "target_id": "lab:l1-conv-m1-presence1",
+      "kind": "lab_contains",
+      "facet": "declared"
+    },
+    {
+      "source_id": "lab:l1-conv-m1",
+      "target_id": "lab:l1-conv-m1-presence1",
+      "kind": "lab_local_attachment",
+      "facet": "declared"
+    },
+    {
+      "source_id": "lab:l1-conv-m1",
+      "target_id": "lab:l1-conv-m1-plc",
+      "kind": "lab_contains",
+      "facet": "declared"
+    },
+    {
+      "source_id": "lab:l1-conv-m1",
+      "target_id": "lab:l1-conv-m1-plc",
+      "kind": "lab_network_attachment",
+      "facet": "declared"
+    },
+    {
+      "source_id": "lab:l1-conv-m1",
+      "target_id": "lab:l1-conv-m1-drive",
+      "kind": "lab_contains",
+      "facet": "declared"
+    },
+    {
+      "source_id": "lab:l1-conv-m1",
+      "target_id": "lab:l1-conv-m1-drive",
+      "kind": "lab_network_attachment",
+      "facet": "declared"
+    }
+  ],
+  "sections": [
+    {
+      "id": "factory_lab",
+      "exit_code": 0,
+      "output": "FACTORY_LAB_V1\nplant|-|site|Synthetic training site|-|-|-|-|-\nproduction|plant|sector|Production|-|-|-|-|-\nline|production|area|Line one|-|-|-|-|-\nl1-conv-m1|line|machine|Conveyor|Example|Virtual|SIM-00001|-|-\nl1-conv-m1-presence1|l1-conv-m1|sensor|Presence sensor|Example|Local|SIM-00002|SPI|CS 0\nl1-conv-m1-plc|l1-conv-m1|controller|Controller|Example|PLC|SIM-00003|Ethernet|192.0.2.3\nl1-conv-m1-drive|l1-conv-m1|actuator|Drive|Example|Drive|SIM-00004|PROFINET|192.0.2.4"
+    }
+  ]
+}

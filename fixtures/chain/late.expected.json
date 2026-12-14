@@ -1,0 +1,53 @@
+{
+  "schema": "qnx.chain-report/v1",
+  "origin": "synthetic",
+  "run_id": "fixture-late",
+  "correlation_id": "event-1",
+  "status": "miss",
+  "global_ns": 115000000,
+  "global_budget_ns": 100000000,
+  "global_overrun_ns": 15000000,
+  "first_observed_delay": "lab:l1-conv-m1-presence1",
+  "stages": [
+    {
+      "node_id": "lab:l1-conv-m1-presence1",
+      "received_ns": 0,
+      "finished_ns": 75000000,
+      "local_ns": 75000000,
+      "budget_ns": 20000000,
+      "local_status": "late",
+      "publication_ns": 75000000,
+      "publication_late": true,
+      "transfer_or_release_ns": 0,
+      "downstream_of_observed_delay": false,
+      "downstream_global_miss": false
+    },
+    {
+      "node_id": "lab:l1-conv-m1-plc",
+      "received_ns": 75000000,
+      "finished_ns": 95000000,
+      "local_ns": 20000000,
+      "budget_ns": 30000000,
+      "local_status": "on_time",
+      "publication_ns": null,
+      "publication_late": false,
+      "transfer_or_release_ns": 0,
+      "downstream_of_observed_delay": true,
+      "downstream_global_miss": true
+    },
+    {
+      "node_id": "lab:l1-conv-m1-drive",
+      "received_ns": 95000000,
+      "finished_ns": 115000000,
+      "local_ns": 20000000,
+      "budget_ns": 30000000,
+      "local_status": "on_time",
+      "publication_ns": null,
+      "publication_late": false,
+      "transfer_or_release_ns": 0,
+      "downstream_of_observed_delay": true,
+      "downstream_global_miss": true
+    }
+  ],
+  "causality_proven": false
+}

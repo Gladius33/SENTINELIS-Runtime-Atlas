@@ -1,0 +1,34 @@
+{
+  "schema": "aegis.channel-policy/v1",
+  "types": [
+    {
+      "subject": "controller",
+      "security_type": "aegis_controller_t"
+    },
+    {
+      "subject": "guard",
+      "security_type": "aegis_guard_t"
+    },
+    {
+      "subject": "actuator",
+      "security_type": "aegis_actuator_t"
+    }
+  ],
+  "allow": [
+    {
+      "from": "controller",
+      "to": "guard"
+    },
+    {
+      "from": "guard",
+      "to": "actuator"
+    }
+  ],
+  "forbid": [
+    {
+      "from": "controller",
+      "to": "actuator"
+    }
+  ],
+  "no_path": []
+}

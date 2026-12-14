@@ -1,0 +1,17 @@
+[workspace]
+members = [
+  "crates/di-cli",
+  "crates/di-model",
+  "crates/di-trace-adapter",
+  "crates/di-correlator",
+  "crates/di-diagnostics",
+  "crates/di-store",
+  "crates/di-server"
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/Gladius33/qnx-deadline-inspector"

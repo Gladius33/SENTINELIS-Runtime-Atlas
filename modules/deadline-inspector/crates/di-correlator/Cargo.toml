@@ -1,0 +1,13 @@
+[package]
+name = "di-correlator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Conservative QNX thread-state interval reconstruction"
+
+[dependencies]
+di-model = { path = "../di-model" }
+
+[dev-dependencies]
+di-trace-adapter = { path = "../di-trace-adapter" }

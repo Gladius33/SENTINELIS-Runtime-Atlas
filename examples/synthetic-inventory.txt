@@ -1,0 +1,18 @@
+AEGIS_INVENTORY_V1
+AEGIS_BEGIN system
+QNX SYNTHETIC-LAB 8.0.0
+AEGIS_END system 0
+AEGIS_BEGIN system_info
+Synthetic fixture; not a QNX measurement.
+AEGIS_END system_info 0
+AEGIS_BEGIN processes
+ pid name
+ 1 procnto
+ 42 demo_sensor
+ 43 demo_controller
+ 44 demo_actuator
+AEGIS_END processes 0
+AEGIS_BEGIN channels
+permission denied (simulated)
+AEGIS_END channels 1
+AEGIS_DONE

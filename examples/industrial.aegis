@@ -1,0 +1,10 @@
+workflow industrial-demo parallel 2
+subject robot_a kind robot
+attribute robot_a integrity "ok"
+subject robot_b kind robot
+attribute robot_b integrity "bad"
+task inspect timeout 10 retries 0 select all
+action inspect check integrity "ok" 2
+task followup_preview timeout 5 retries 0 select kind robot
+after followup_preview inspect success positive
+action followup_preview noop 1

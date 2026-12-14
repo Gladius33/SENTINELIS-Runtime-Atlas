@@ -1,0 +1,16 @@
+#!/bin/sh
+# Synthetic fixture only.
+case "${1:-}" in
+ -F)
+  case "${2:-}" in
+   '%a %N') printf ' pid name\n 1 procnto\n 42 demo_sensor\n 43 demo_controller\n' ;;
+   '%a %b %p %J %B') printf ' pid tid prio state blocked\n 42 1 10r SEND 43\n 43 1 20f RECEIVE 7\n' ;;
+   '%a %e %U %W %_ %t') printf ' pid ppid uid euid type start\n 42 1 100 100 sensor Nov 30 12:00\n 43 1 0 0 controller Nov 30 12:01\n' ;;
+   *) exit 2 ;;
+  esac ;;
+ info) echo 'CPU:X86_64 Release:8.0.0 BootTime:Nov 30 12:00:00 UTC 2026' ;;
+ channels) printf 'pid tid name\n43 1 demo_controller\n00000007: flags 00000000 PulseQ 0 SendQ 0 ReceiveQ 1 ReplyQ 0 Type -\n' ;;
+ fds) printf 'pid name\n42 demo_sensor\n0 43 rw 0 /dev/example\n1s 43 <demo_controller>:7\n' ;;
+ abilities) echo 'permission denied (synthetic)' >&2; exit 1 ;;
+ *) printf '%s synthetic probe\n' "$1" ;;
+esac

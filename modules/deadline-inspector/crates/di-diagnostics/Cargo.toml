@@ -1,0 +1,10 @@
+[package]
+name = "di-diagnostics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Validation and summaries for QNX application deadline measurements"
+
+[dependencies]
+di-model = { path = "../di-model" }

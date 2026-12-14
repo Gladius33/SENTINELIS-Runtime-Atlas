@@ -1,0 +1,26 @@
+TRACEPRINTER version 1.02
+TRACEPARSER LIBRARY version 1.02
+ -- HEADER FILE INFORMATION --
+ TRACE_CYCLES_PER_SEC:: 1497656610
+ TRACE_CPU_NUM:: 2
+ -- KERNEL EVENTS --
+t:0xc9c0608700 CPU:01 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xc9c06090a3 CPU:01 THREAD          :THRUNNING          pid:1032216 tid:1 priority:10 policy:2
+t:0xc9c0609b43 CPU:01 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xc9c06c24f1 CPU:01 KER_CALL        :MSG_REPLYV/15
+                     rcvid:0x00000001
+t:0xc9c1433b2b CPU:01 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xc9c1434303 CPU:01 THREAD          :THRUNNING          pid:1032216 tid:1 priority:10 policy:2
+t:0xc9c1434c89 CPU:01 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xc9c14ed31b CPU:01 KER_CALL        :MSG_REPLYV/15
+                     rcvid:0x00000001
+t:0xc9c228ac8a CPU:01 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xc9c228b5fc CPU:01 THREAD          :THRUNNING          pid:1032216 tid:1 priority:10 policy:2
+t:0xc9c228c198 CPU:01 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xc9c2345827 CPU:01 KER_CALL        :MSG_REPLYV/15
+                     rcvid:0x00000001
+t:0xc9c30c33cd CPU:01 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xc9c30c3cec CPU:01 THREAD          :THRUNNING          pid:1032216 tid:1 priority:10 policy:2
+t:0xc9c30c476b CPU:01 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xc9c317ece4 CPU:01 KER_CALL        :MSG_REPLYV/15
+                     rcvid:0x00000001

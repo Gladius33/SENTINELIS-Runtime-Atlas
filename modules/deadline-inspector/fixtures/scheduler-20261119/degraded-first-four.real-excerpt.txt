@@ -1,0 +1,39 @@
+TRACEPRINTER version 1.02
+TRACEPARSER LIBRARY version 1.02
+ -- HEADER FILE INFORMATION --
+ TRACE_CYCLES_PER_SEC:: 1497656610
+ TRACE_CPU_NUM:: 2
+ -- KERNEL EVENTS --
+t:0xcb80da03ce CPU:01 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xcb80da0a68 CPU:01 THREAD          :THRUNNING          pid:1032216 tid:1 priority:10 policy:2
+t:0xcb80da143e CPU:01 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xcb811cfa49 CPU:01 THREAD          :THREADY            pid:1032216 tid:1 priority:10 policy:2
+t:0xcb811d2197 CPU:01 THREAD          :THRUNNING          pid:1032216 tid:1 priority:10 policy:2
+t:0xcb811d2722 CPU:01 THREAD          :THREADY            pid:1032216 tid:1 priority:10 policy:2
+t:0xcb811d27d9 CPU:01 THREAD          :THRUNNING          pid:1032216 tid:1 priority:10 policy:2
+t:0xcb812a3592 CPU:01 KER_CALL        :MSG_REPLYV/15
+                     rcvid:0x00000001
+t:0xcb812a6111 CPU:01 THREAD          :THRECEIVE          pid:1032216 tid:1 priority:10 policy:2
+t:0xcb81be1e96 CPU:01 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xcb81be27c4 CPU:01 THREAD          :THRUNNING          pid:1032216 tid:1 priority:10 policy:2
+t:0xcb81be31f7 CPU:01 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xcb820e9e8d CPU:01 KER_CALL        :MSG_REPLYV/15
+                     rcvid:0x00000001
+t:0xcb820f493b CPU:01 THREAD          :THRECEIVE          pid:1032216 tid:1 priority:10 policy:2
+t:0xcb82a34dec CPU:01 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xcb82a35769 CPU:01 THREAD          :THRUNNING          pid:1032216 tid:1 priority:10 policy:2
+t:0xcb82a36365 CPU:01 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xcb82a36b66 CPU:01 THREAD          :THREADY            pid:1032216 tid:1 priority:10 policy:2
+t:0xcb82a36c9e CPU:01 THREAD          :THRUNNING          pid:1032216 tid:1 priority:10 policy:2
+t:0xcb82f388ab CPU:01 KER_CALL        :MSG_REPLYV/15
+                     rcvid:0x00000001
+t:0xcb82f3b701 CPU:01 THREAD          :THRECEIVE          pid:1032216 tid:1 priority:10 policy:2
+t:0xcb83879127 CPU:01 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xcb83879e8b CPU:01 THREAD          :THRUNNING          pid:1032216 tid:1 priority:10 policy:2
+t:0xcb8387aab9 CPU:01 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:1032216
+t:0xcb839cffb4 CPU:01 THREAD          :THREADY            pid:1032216 tid:1 priority:10 policy:2
+t:0xcb839d39ee CPU:01 THREAD          :THRUNNING          pid:1032216 tid:1 priority:10 policy:2
+t:0xcb839d3e36 CPU:01 THREAD          :THREADY            pid:1032216 tid:1 priority:10 policy:2
+t:0xcb839d3f0d CPU:01 THREAD          :THRUNNING          pid:1032216 tid:1 priority:10 policy:2
+t:0xcb83d81bbc CPU:01 KER_CALL        :MSG_REPLYV/15
+                     rcvid:0x00000001

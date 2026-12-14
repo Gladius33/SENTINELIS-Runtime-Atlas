@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Deadline Inspector | Real-time analysis</title>
+<style>
+:root {font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#09111b;--surface:#101e2d;--surface-2:#142639;--line:#294159;--text:#ebf4fb;--muted:#98acbd;--accent:#4cdcc2;--warn:#f6bb69;--bad:#fc8f96;color:var(--text);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle 650px at 90% -120px,#103c42a8,transparent),var(--bg)}
+[hidden]{display:none!important}a{color:#8fece0;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--warn);outline-offset:3px}button,input{font:inherit}button{cursor:pointer}
+.skip{position:absolute;left:-9999px;top:0;background:var(--warn);color:#07131a;padding:10px;z-index:20}.skip:focus{left:10px}
+.appbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;min-height:72px;padding:12px max(24px,calc((100vw - 1460px)/2));border-bottom:1px solid #264057;background:#0c1724d9}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);min-width:216px}.brand:hover{text-decoration:none}.brand-icon{width:38px;height:38px;border-radius:10px;background:#154d4d;color:#91fae5;display:grid;place-items:center;font-weight:850;letter-spacing:-.08em;font-size:18px}.brand b{display:block;font-size:15px;letter-spacing:-.03em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.11em;font-weight:800}
+.nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.nav a{display:flex;align-items:center;gap:7px;padding:10px 14px;font-size:12px;color:#bacfdd;border-radius:8px;font-weight:680;border:1px solid transparent}.nav a:hover{background:#1c3649;text-decoration:none}.nav a.active{background:#193f42;color:#94fae5;border-color:#2e6668}.nav .nav-icon{font-size:14px}
+.local-status{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#abc0d0;font-size:11px;font-weight:680}.local-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#4de1bf;box-shadow:0 0 0 3px #2b70633d}
+main{max-width:1380px;padding:30px 24px 72px;margin:0 auto}.topline{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7bdfd5;font-weight:790;margin:0 0 9px}.heading{display:flex;justify-content:space-between;gap:25px;align-items:end;flex-wrap:wrap;margin-bottom:25px}.heading h1{font-size:clamp(27px,3.8vw,42px);letter-spacing:-.055em;line-height:1.08;margin:0 0 9px;font-weight:790}.heading p{color:var(--muted);margin:0;max-width:680px;font-size:14px}.release-tag{border:1px solid #336066;color:#a3e9dd;background:#123036;border-radius:100px;padding:8px 13px;font-size:11px;font-weight:720;white-space:nowrap}
+.panel{background:linear-gradient(170deg,#132437,#101e2e);border:1px solid var(--line);border-radius:13px;box-shadow:0 6px 25px #0000002c;margin-bottom:17px;overflow:hidden}.panel-body{padding:20px}.panel-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:17px 20px}.panel-header h2{font-size:15px;margin:0;letter-spacing:-.015em;font-weight:760}.panel-header small{font-size:11px;color:var(--muted)}
+.load-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.file-card{background:#0c1a28;border:1px solid #31516b;border-radius:10px;padding:13px 15px;min-width:0}.file-card label{display:flex;justify-content:space-between;gap:8px;font-weight:730;font-size:12px;margin-bottom:7px}.file-card label span{color:#9ab9cb;font-weight:550}.file-card input{width:100%;color:#cdddea;font-size:12px;max-width:100%}.file-card:focus-within{border-color:#80dfd4}.load-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{background:#22514f;color:#d9fff7;border:1px solid #3e9087;border-radius:8px;padding:10px 14px;font-weight:740;font-size:12px;min-height:39px;white-space:nowrap}.btn.primary{background:var(--accent);border-color:var(--accent);color:#052b28}.btn.subtle{background:#1b2e42;border-color:#3b5a73;color:#deebf5}.btn:hover:not(:disabled){filter:brightness(1.13)}.btn:disabled{opacity:.4;cursor:not-allowed}
+#status{margin:13px 0 0;color:#9fe4d7;font-size:12px;font-weight:660}#error{margin:14px 0 0;padding:12px 14px;background:#3d2433;border-left:3px solid var(--bad);color:#ffd9de;border-radius:6px}.secondary{color:var(--muted);font-size:12px}.method{color:#acc3d2;font-size:11px;margin:10px 0 0}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:17px}.kpi{border:1px solid #2c4861;background:#102238;border-radius:11px;padding:18px 17px;min-width:0}.kpi .meta{font-size:11px;color:#9db5c7;font-weight:690;letter-spacing:.025em}.kpi .value{font-size:clamp(20px,2.3vw,30px);font-weight:810;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.35;margin-top:7px}.kpi .value.good{color:#80ecd7}.kpi .value.alert{color:#ffb2a6}.kpi .foot{font-size:11px;color:#adc1d0;margin-top:3px}.insight{background:#183039;border:1px solid #326265;color:#d2efea;border-radius:10px;padding:12px 16px;margin-bottom:17px;font-size:12px}.insight b{color:#7cebd7}
+.tablebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px}.filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.search{min-width:240px;width:clamp(240px,29vw,365px);border-radius:8px;background:#091a2a;color:var(--text);padding:10px 12px;border:1px solid #466681}.check{display:inline-flex;gap:7px;align-items:center;color:#aec5d2;font-size:12px}.pager{display:flex;align-items:center;gap:10px}.pager button{padding:8px 12px}.pager #page-info{font-size:11px;color:#c7d8e4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.table-scroller{max-height:450px;overflow:auto;border-top:1px solid var(--line)}table{border-collapse:collapse;width:100%;min-width:900px;font-size:12px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #274055}th{position:sticky;top:0;z-index:1;background:#173047;color:#a7c4d3;font-size:10px;font-weight:780;text-transform:uppercase;letter-spacing:.06em}tbody tr:hover,tbody tr:focus-within,tbody tr.is-selected{background:#183d4d}.cycle-select{border:1px solid #3b7275;background:#123639;border-radius:6px;color:#9cf1e3;font-weight:780;padding:6px 10px}
+.diagram{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.lane{background:#0b1d2c;border:1px solid #34536a;border-radius:10px;padding:17px;min-width:0}.lane h3{font-size:13px;margin:0 0 12px;color:#cdebe9}.kernel-track{position:relative;height:34px;background:#314456;border-radius:6px;margin:24px 0 9px;overflow:hidden}.kernel-state{position:absolute;top:0;height:100%;min-width:1px}.state-running{background:#36a5d5}.state-ready{background:#f0b557}.state-blocked{background:#9c7ae4}.state-unobserved{background:#647b90}.kernel-marker{position:absolute;height:100%;top:0;width:2px;background:#fafff1;z-index:1}.kernel-overlay{height:9px;position:relative;background:#2d3d50;overflow:hidden;border-radius:6px}.ist-part{position:absolute;height:100%;top:0;background:#fa8090}
+.evidence-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.evidence-area h3{font-size:12px;color:#d5f0e8;margin:0 0 7px}.evidence-list{font:11px/1.5 ui-monospace,SFMono-Regular,monospace;overflow-wrap:anywhere;max-height:210px;overflow:auto;border:1px solid #2f4b5f;border-radius:8px;background:#081724;padding:12px 16px 12px 33px;margin:0}.evidence-list li{margin-bottom:3px}.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:15px;color:#afc6d3;font-size:11px}.legend b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.l-run{background:#36a5d5}.l-ready{background:#f0b557}.l-block{background:#9c7ae4}.l-unknown{background:#647b90}.l-ist{background:#fa8090}.warning{background:#30291e;border:1px solid #605139;color:#f3d7ad;border-radius:8px;padding:11px 14px;font-size:11px;line-height:1.6}.note{color:#9db8c8;font-size:11px}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{font-size:11px}
+.method-details{margin-top:16px;border-top:1px solid #2a4659;padding-top:12px;color:#aebfcb;font-size:12px}.method-details summary{cursor:pointer;color:#afd9d8;font-weight:700}.method-details p{margin:7px 0}.footer{margin-top:24px;color:#758fa4;font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:1000px){.load-grid{grid-template-columns:1fr 1fr}.load-actions{grid-column:1/-1}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.diagram,.evidence-area{grid-template-columns:1fr}.appbar{padding:12px 22px}}
+@media(max-width:630px){main{padding:24px 12px 60px}.appbar{padding:14px}.load-grid{grid-template-columns:1fr}.load-actions{grid-column:auto}.kpi-grid{grid-template-columns:1fr 1fr}.kpi{padding:13px}.panel-body{padding:15px}.panel-header{padding:15px}.heading{margin-bottom:16px}.nav a{padding:7px 9px;font-size:11px}.tablebar{padding:13px}.search{width:100%;min-width:180px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#1f2d3a}.panel,.lane,.kpi{box-shadow:none;background:#fff;color:#1f2d3a;border-color:#999}.appbar,.load-grid,.nav,.actions,.filters,.pager{display:none}}
+</style>
+<script src="cycle-viewer.js" defer></script>
+<script src="compare-viewer.js" defer></script>
+<script src="demo-samples.js" defer></script>
+<script src="workbench.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#workbench-app">Skip to workspace</a>
+<header class="appbar">
+  <a class="brand" href="workbench.html" aria-label="Deadline Inspector home"><span class="brand-icon">DI</span><span><b>Deadline Inspector</b><small>QNX REAL-TIME OBSERVABILITY</small></span></a>
+  <nav class="nav" aria-label="Product sections">
+    <a class="active" aria-current="page" href="workbench.html">Timeline</a>
+    <a href="compare-viewer.html">Before / after summary</a>
+    <a href="cycle-viewer.html">Single-run evidence</a>
+    <a href="index.html">IPC explorer</a>
+  </nav><p><a href="chain-viewer.html">End-to-end timing lab (application traces)</a></p>
+  <div class="local-status">LOCAL · READ ONLY</div>
+</header>
+<main id="workbench-app">
+  <div class="heading"><div><p class="topline">Analysis / Campaign comparison</p><h1>Deadline analysis</h1><p>Examine deadline misses, IPC latency and observed QNX scheduler states, with traceable source evidence.</p></div><span class="release-tag">QNX SDP 8 · Offline</span></div>
+  <section class="panel" aria-labelledby="load-title"><div class="panel-header"><h2 id="load-title">Campaigns</h2><small>Import two ClockCycles-anchored exports · Local processing only</small></div>
+    <div class="panel-body"><div class="load-grid">
+      <div class="file-card"><label for="before">Baseline <span id="before-state">Not loaded</span></label><input id="before" type="file" accept=".json,application/json" aria-label="Baseline QNX association JSON"></div>
+      <div class="file-card"><label for="after">Degraded <span id="after-state">Not loaded</span></label><input id="after" type="file" accept=".json,application/json" aria-label="Degraded QNX association JSON"></div>
+      <div class="load-actions"><button class="btn primary" id="load-sample" type="button" hidden>Open sample analysis</button><button class="btn subtle" id="clear-data" type="button">Clear</button></div>
+    </div><p id="status" role="status" aria-live="polite">Select two campaign exports to start analysis.</p><p id="error" role="alert" hidden></p>
+    <details class="method-details"><summary>Data requirements and evidence limits</summary><p>Both runs must be validated by strict cycle association and ClockCycles identity, with equal deadlines and matching cycle identifiers. Each local JSON file is limited to 32 MiB. This tool never uploads your files.</p></details>
+  </div></section>
+  <section id="result" aria-label="Analysis results" hidden>
+    <div class="kpi-grid" aria-label="Campaign performance">
+      <div class="kpi"><div class="meta">BASELINE · MISSED DEADLINES</div><div class="value good" id="kpi-baseline">—</div><div class="foot" id="kpi-baseline-foot">—</div></div>
+      <div class="kpi"><div class="meta">DEGRADED · MISSED DEADLINES</div><div class="value alert" id="kpi-degraded">—</div><div class="foot" id="kpi-degraded-foot">—</div></div>
+      <div class="kpi"><div class="meta">MEAN IPC DURATION</div><div class="value" id="kpi-latency">—</div><div class="foot" id="kpi-latency-foot">—</div></div>
+      <div class="kpi"><div class="meta">RELATIVE DEADLINE</div><div class="value" id="kpi-deadline">—</div><div class="foot">Configured application deadline</div></div>
+    </div>
+    <div class="insight"><b id="headline">Verified QNX comparison</b> <span id="quality-note"></span></div>
+    <section class="panel" aria-labelledby="filter-title"><div class="panel-header"><h2 id="filter-title">Cycle explorer</h2><span class="secondary">Selectable, source-linked cycles · 40 rows per page</span></div>
+      <div class="tablebar"><div class="filters"><input id="filter" type="search" class="search" aria-label="Search cycles or source lines" placeholder="Search cycle:2, line:17417, rcvid:1"><label class="check" for="misses-only"><input id="misses-only" type="checkbox"> Missed only</label></div>
+        <div class="pager"><button id="prev" class="btn subtle" type="button">Previous</button><span id="page-info" role="status" aria-live="polite"></span><button id="next" class="btn subtle" type="button">Next</button></div></div>
+      <div class="table-scroller"><table><caption class="note">Select a cycle to display its kernel chronology</caption><thead><tr>
+        <th scope="col">Cycle</th><th scope="col">Before deadline</th><th scope="col">After deadline</th><th scope="col">Before call</th><th scope="col">After call</th><th scope="col">Delta</th><th scope="col">Baseline source</th><th scope="col">Degraded source</th>
+      </tr></thead><tbody id="cycle-rows"></tbody></table></div>
+    </section>
+    <section class="panel" aria-labelledby="selection"><div class="panel-header"><h2 id="selection">Kernel chronology</h2><small>Kernel-tick domain · Relative to IPC send</small></div>
+      <div class="panel-body"><div class="legend" aria-label="State legend"><span><b class="l-run"></b>RUNNING</span><span><b class="l-ready"></b>READY</span><span><b class="l-block"></b>BLOCKED</span><span><b class="l-unknown"></b>UNOBSERVED</span><span><b class="l-ist"></b>Clock IST overlap</span></div>
+        <div id="diagram" class="diagram"></div><details class="method-details"><summary>Source references and scheduler evidence</summary><div id="timeline-details" class="evidence-area" aria-label="Source references"></div></details>
+        <p id="selected-context" class="warning"></p>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="report-title"><div class="panel-header"><h2 id="report-title">Reports</h2><small>Aggregate-only · No raw QNX traces or per-cycle identifiers</small></div>
+      <div class="panel-body actions" aria-label="Export aggregate reports"><button class="btn" id="export-json" type="button" disabled>Export JSON</button><button class="btn" id="export-csv" type="button" disabled>Export CSV</button><button class="btn" id="export-html" type="button" disabled>Print-ready HTML</button></div>
+    </section>
+    <details class="method-details"><summary>Interpretation and verification limits</summary><p>An observed state or clock-IST overlap is not proof of the cause of a missed deadline. A kernel reply syscall entry does not establish reply delivery. Kernel ticks and application CLOCK_MONOTONIC are separate clock domains. QEMU/KVM measurements do not establish WCET.</p></details>
+  </section>
+  <footer class="footer"><span>Deadline Inspector · Independent QNX engineering tool</span><span>Private by design · Trace-first diagnostics</span></footer>
+</main>
+</body></html>

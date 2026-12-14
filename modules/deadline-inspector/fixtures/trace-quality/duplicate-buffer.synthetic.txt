@@ -1,0 +1,6 @@
+TRACEPRINTER version 1.02
+TRACE_CYCLES_PER_SEC:: 1000000000
+TRACE_CPU_NUM:: 2
+-- KERNEL EVENTS --
+t:0x10 CPU:00 CONTROL:BUFFER sequence = 1, num_events = 2
+t:0x20 CPU:00 CONTROL:BUFFER sequence = 1, num_events = 2

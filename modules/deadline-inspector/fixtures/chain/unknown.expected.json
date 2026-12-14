@@ -1,0 +1,9 @@
+{
+  "schema": "qnx.chain-report/v1",
+  "status": "indeterminate",
+  "reason": "correlation or clock domain mismatch",
+  "first_observed_delay": null,
+  "global_ns": null,
+  "stages": [],
+  "causality_proven": false
+}

@@ -1,0 +1,132 @@
+{
+  "schema": "aegis.inventory/v1",
+  "target": "SYNTHETIC-FIXTURE",
+  "nodes": [
+    {
+      "node_id": "target",
+      "kind": "target",
+      "label": "SYNTHETIC-FIXTURE",
+      "facet": "observed"
+    },
+    {
+      "node_id": "probe:system",
+      "kind": "section",
+      "label": "system",
+      "facet": "observed"
+    },
+    {
+      "node_id": "probe:system_info",
+      "kind": "section",
+      "label": "system_info",
+      "facet": "observed"
+    },
+    {
+      "node_id": "probe:processes",
+      "kind": "section",
+      "label": "processes",
+      "facet": "observed"
+    },
+    {
+      "node_id": "pid:1",
+      "kind": "process",
+      "label": "procnto",
+      "facet": "observed"
+    },
+    {
+      "node_id": "pid:42",
+      "kind": "process",
+      "label": "demo_sensor",
+      "facet": "observed"
+    },
+    {
+      "node_id": "pid:43",
+      "kind": "process",
+      "label": "demo_controller",
+      "facet": "observed"
+    },
+    {
+      "node_id": "pid:44",
+      "kind": "process",
+      "label": "demo_actuator",
+      "facet": "observed"
+    },
+    {
+      "node_id": "probe:channels",
+      "kind": "section",
+      "label": "channels",
+      "facet": "unknown"
+    }
+  ],
+  "relations": [
+    {
+      "source_id": "target",
+      "target_id": "probe:system",
+      "kind": "collected",
+      "facet": "observed"
+    },
+    {
+      "source_id": "target",
+      "target_id": "probe:system_info",
+      "kind": "collected",
+      "facet": "observed"
+    },
+    {
+      "source_id": "target",
+      "target_id": "probe:processes",
+      "kind": "collected",
+      "facet": "observed"
+    },
+    {
+      "source_id": "target",
+      "target_id": "pid:1",
+      "kind": "observed_process",
+      "facet": "observed"
+    },
+    {
+      "source_id": "target",
+      "target_id": "pid:42",
+      "kind": "observed_process",
+      "facet": "observed"
+    },
+    {
+      "source_id": "target",
+      "target_id": "pid:43",
+      "kind": "observed_process",
+      "facet": "observed"
+    },
+    {
+      "source_id": "target",
+      "target_id": "pid:44",
+      "kind": "observed_process",
+      "facet": "observed"
+    },
+    {
+      "source_id": "target",
+      "target_id": "probe:channels",
+      "kind": "collected",
+      "facet": "observed"
+    }
+  ],
+  "sections": [
+    {
+      "id": "system",
+      "exit_code": 0,
+      "output": "QNX SYNTHETIC-LAB 8.0.0"
+    },
+    {
+      "id": "system_info",
+      "exit_code": 0,
+      "output": "Synthetic fixture; not a QNX measurement."
+    },
+    {
+      "id": "processes",
+      "exit_code": 0,
+      "output": " pid name\n 1 procnto\n 42 demo_sensor\n 43 demo_controller\n 44 demo_actuator"
+    },
+    {
+      "id": "channels",
+      "exit_code": 1,
+      "output": "permission denied (simulated)"
+    }
+  ]
+}

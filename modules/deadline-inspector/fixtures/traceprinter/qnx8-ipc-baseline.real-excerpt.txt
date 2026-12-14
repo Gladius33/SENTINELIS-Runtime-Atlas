@@ -1,0 +1,32 @@
+TRACEPRINTER version 1.02
+  TRACE_CYCLES_PER_SEC:: 1497738392
+         TRACE_CPU_NUM:: 2
+ -- KERNEL EVENTS --
+t:0x2bd4eb7761c CPU:00 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:1789976
+t:0x2bd4eb77eb0 CPU:00 THREAD          :THRUNNING          pid:1789976 tid:1 priority:10 policy:2
+t:0x2bd4eb7869e CPU:00 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:1789976
+t:0x2bd4ec35c8b CPU:00 KER_CALL        :MSG_REPLYV/15
+                       rcvid:0x00000001
+                       sparts:1
+                       status:0x0000000000000000
+t:0x2bd4f9a1ce8 CPU:00 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:1789976
+t:0x2bd4f9a237d CPU:00 THREAD          :THRUNNING          pid:1789976 tid:1 priority:10 policy:2
+t:0x2bd4f9a29a9 CPU:00 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:1789976
+t:0x2bd4fa6084b CPU:00 KER_CALL        :MSG_REPLYV/15
+                       rcvid:0x00000001
+                       sparts:1
+                       status:0x0000000000000000
+t:0x2bd507fc809 CPU:00 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:1789976
+t:0x2bd507fd0b8 CPU:00 THREAD          :THRUNNING          pid:1789976 tid:1 priority:10 policy:2
+t:0x2bd507fd7fb CPU:00 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:1789976
+t:0x2bd508c50f0 CPU:00 KER_CALL        :MSG_REPLYV/15
+                       rcvid:0x00000001
+                       sparts:1
+                       status:0x0000000000000000
+t:0x2bd51639dae CPU:01 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:1789976
+t:0x2bd5163a61a CPU:01 THREAD          :THRUNNING          pid:1789976 tid:1 priority:10 policy:2
+t:0x2bd5163ae60 CPU:01 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:1789976
+t:0x2bd51702dd3 CPU:01 KER_CALL        :MSG_REPLYV/15
+                       rcvid:0x00000001
+                       sparts:1
+                       status:0x0000000000000000

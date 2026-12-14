@@ -1,0 +1,12 @@
+#!/bin/sh
+# Deliberately narrow fake transport. No network or arbitrary remote shell.
+for remote do :; done
+case "$remote" in
+ 'sh -s -- quick'|'sh -s -- standard'|'sh -s -- deep'|'sh -s -- industrial'|'sh -s -- medical'|'sh -s -- comprehensive')
+  exec sh -s -- "${remote##* }" ;;
+ *'exec timeout -k 2 '*' sh -s')
+  script=$(cat)
+  [ "$script" = 'uname -r' ] || exit 126
+  exec uname -r ;;
+ *) exit 125 ;;
+esac

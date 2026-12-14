@@ -1,0 +1,21 @@
+TRACEPRINTER version 1.02
+TRACEPARSER LIBRARY version 1.02
+ -- HEADER FILE INFORMATION --
+    TRACE_CYCLES_PER_SEC:: 1497738392
+         TRACE_CPU_NUM:: 2
+     TRACE_SYS_RELEASE:: 8.0.0
+ -- KERNEL EVENTS --
+t:0x28ddab0582 CPU:00 COMM            :SND_MESSAGE        rcvid:0x00000009 pid:65544
+t:0x28ddab07c0 CPU:01 COMM            :SND_MESSAGE        rcvid:0x00000009 pid:163853
+t:0x28ddab0c02 CPU:00 THREAD          :THRUNNING          pid:65544 tid:16 priority:10 policy:2
+t:0x28ddab0ca9 CPU:01 THREAD          :THRUNNING          pid:163853 tid:41 priority:21 policy:2
+t:0x28ddab14ce CPU:01 COMM            :REC_MESSAGE        rcvid:0x00000009 pid:163853
+t:0x28ddab2433 CPU:00 COMM            :REC_MESSAGE        rcvid:0x00000009 pid:65544
+t:0x28ddab5c6e CPU:01 KER_CALL        :MSG_REPLYV/15
+                     rcvid:0x00000009
+t:0x28ddace40d CPU:00 KER_CALL        :MSG_REPLYV/15
+                     rcvid:0x00000009
+t:0x290caf0454 CPU:01 COMM            :SND_MESSAGE        rcvid:0x00210003 pid:282643
+t:0x290caf0640 CPU:01 THREAD          :THRUNNING          pid:282643 tid:8 priority:21 policy:2
+t:0x290caf08e2 CPU:01 COMM            :REC_MESSAGE        rcvid:0x00210003 pid:282643
+t:0x290caf1036 CPU:01 KER_CALL        :MSG_ERROR/13       rcvid:0x00210003 err:2

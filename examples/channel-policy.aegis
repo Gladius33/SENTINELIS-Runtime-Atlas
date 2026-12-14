@@ -1,0 +1,7 @@
+channel-policy v1
+bind controller aegis_controller_t
+bind guard aegis_guard_t
+bind actuator aegis_actuator_t
+allow controller guard
+allow guard actuator
+forbid controller actuator

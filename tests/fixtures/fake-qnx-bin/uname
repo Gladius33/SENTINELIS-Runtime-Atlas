@@ -1,0 +1,8 @@
+#!/bin/sh
+# Synthetic QNX fixture: never target evidence.
+case "${1:-}" in
+ -s) echo QNX ;;
+ -r) echo 8.0.0 ;;
+ -a) echo 'QNX SYNTHETIC-LAB 8.0.0 x86_64' ;;
+ *) exit 2 ;;
+esac

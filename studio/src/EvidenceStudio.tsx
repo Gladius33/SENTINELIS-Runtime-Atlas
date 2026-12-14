@@ -1,0 +1,28 @@
+import {PrivateError,usePresentation} from './presentation'
+import {useState} from 'react';
+import {topologyRequest} from './TopologyPanel';
+type Signed={mode:string;document_sha256:string;document:Record<string,unknown>;document_text:string;warnings:string[]};
+type Status={mode:string;epoch:string;health:string;locked:boolean;observed_sequence:string;context:string;reserved:number;confirmed:number;sample_ms:string;warnings:string[]};
+function save(name:string,v:unknown){const u=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+export default function EvidenceStudio({lang}:{lang:'en'|'fr'}){
+ const t=(en:string,fr:string)=>lang==='en'?en:fr;
+ const presenting=usePresentation()
+ const [document,setDocument]=useState(''),[signature,setSignature]=useState(''),[trust,setTrust]=useState(''),[signed,setSigned]=useState<Signed|null>(null),[epoch,setEpoch]=useState('7'),[line,setLine]=useState(''),[status,setStatus]=useState<Status|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ async function run(f:()=>Promise<void>){setBusy(true);setError('');try{await f()}catch(e){setError(String(e))}finally{setBusy(false)}}
+ function invalidate(){setSigned(null);setError('')}
+ function hex(b:ArrayBuffer){return Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('')}
+ return <section className="discover-panel"><h2>{t('Evidence and deployment','Preuves et déploiement')}</h2><p>{t('Review only. Use the offline CLI to verify every artifact and explicitly stage an approved candidate. No policy activation, private keys or remote execution here.','Revue uniquement. Utilisez la CLI hors ligne pour vérifier chaque artefact et préparer un dossier explicitement approuvé. Aucune activation, clé privée ou exécution distante ici.')}</p>
+ {presenting?<p>{t('Private documents and runtime input hidden. Exit presentation to review evidence.','Documents privés et état brut masqués. Quittez la présentation pour examiner les preuves.')}</p>:<fieldset disabled={busy}><h3>{t('Signed document review','Revue de document signé')}</h3>
+ <label>{t('Import signed review JSON','Importer un dossier de revue signé')}<input type="file" accept=".json,application/json" onChange={e=>{const f=e.target.files?.[0];if(!f)return;void run(async()=>{invalidate();if(f.size>1048576)throw Error('Review too large');const v=JSON.parse(await f.text());const d=v.manifest_hex??v.checkpoint_hex;if(typeof d!=='string'||typeof v.signature_hex!=='string')throw Error('Invalid review file');setDocument(d);setSignature(v.signature_hex)})}}/></label>
+ <label>{t('Exact signed document (hex)','Document signé exact (hex)')}<textarea aria-label="Signed document hex" rows={3} value={document} onChange={e=>{setDocument(e.target.value);invalidate()}}/></label>
+ <label>{t('Ed25519 signature (hex)','Signature Ed25519 (hex)')}<input aria-label="Signature hex" value={signature} onChange={e=>{setSignature(e.target.value);invalidate()}}/></label>
+ <label>{t('Independent raw public key (32 bytes)','Clé publique brute indépendante (32 octets)')}<input type="file" aria-label="Independent public key file" onChange={e=>{const f=e.target.files?.[0];if(!f)return;void run(async()=>{invalidate();setTrust('');if(f.size!==32)throw Error('Expected raw 32-byte public key');setTrust(hex(await f.arrayBuffer()))})}}/></label>
+ <label>{t('Independent public key (hex)','Clé publique indépendante (hex)')}<input aria-label="Independent public key hex" value={trust} onChange={e=>{setTrust(e.target.value);invalidate()}}/></label>
+ <button onClick={()=>void run(async()=>{setSigned(null);setSigned(await topologyRequest<Signed>('/api/evidence/signature',{request:{schema:'aegis.signed-review/v1',document_hex:document.trim(),signature_hex:signature.trim(),trust_hex:trust.trim()}}))})}>{t('Verify document signature','Vérifier la signature du document')}</button>
+ {signed&&<div><h4>{t('Signature verified — document only','Signature vérifiée — document uniquement')}</h4><p>SHA-256: <code>{signed.document_sha256}</code></p><pre>{signed.document_text}</pre>{signed.warnings.map(w=><p key={w}>{w}</p>)}<button onClick={()=>save('aegis-signature-review.json',signed)}>{t('Export signature review','Exporter la revue de signature')}</button></div>}
+ <h3>{t('Runtime status import','Importer l’état du runtime')}</h3><label>Epoch<input aria-label="Expected runtime epoch" value={epoch} onChange={e=>{setEpoch(e.target.value);setStatus(null)}}/></label>
+ <label>{t('Reported status line','Ligne d’état rapportée')}<textarea aria-label="Runtime status line" rows={3} value={line} onChange={e=>{setLine(e.target.value);setStatus(null)}}/></label>
+ <button onClick={()=>void run(async()=>{setStatus(null);setStatus(await topologyRequest<Status>('/api/runtime/status',{request:{schema:'aegis.status-import/v1',expected_epoch:epoch,line}}))})}>{t('Import runtime status','Importer l’état rapporté')}</button>
+ {status&&<div><h4>{t('Reported runtime status — unverified','État rapporté du runtime — non vérifié')}</h4><p>Health: {status.health} · epoch {status.epoch} · {status.context}</p><p>{status.confirmed} confirmed · {status.reserved} reserved · sample {status.sample_ms} ms</p>{status.warnings.map(w=><p key={w}>{w}</p>)}<button onClick={()=>save('aegis-runtime-status.json',status)}>{t('Export status report','Exporter le rapport d’état')}</button></div>}
+ </fieldset>}{busy&&<p role="status">{t('Verifying…','Vérification…')}</p>}{error&&<PrivateError message={error} t={t}/>}</section>
+}

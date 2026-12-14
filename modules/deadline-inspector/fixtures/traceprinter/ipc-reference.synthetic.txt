@@ -1,0 +1,8 @@
+TRACEPRINTER synthetic fixture (example values drawn from QNX documentation, not actual capture)
+t:0x4f86e756 CPU:00 COMM    :SND_MESSAGE   rcvid:0x0000004f pid:159762
+t:0x4f86f84a CPU:00 THREAD  :THREPLY       pid:1511472 tid:1
+t:0x4f8705dd CPU:00 THREAD  :THREADY       pid:159762 tid:1
+t:0x4f8707d4 CPU:00 THREAD  :THRUNNING     pid:159762 tid:1
+t:0x4f870bff CPU:00 COMM    :REC_MESSAGE   rcvid:0x0000004f pid:159762
+t:0x4f878b6c CPU:00 KER_CALL:MSG_REPLYV/15 rcvid:0x0000004f status:0x00000000
+t:0x4f878f4b CPU:00 COMM    :REPLY_MESSAGE tid:1 pid:1511472

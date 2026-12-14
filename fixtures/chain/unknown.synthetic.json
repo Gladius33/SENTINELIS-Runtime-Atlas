@@ -1,0 +1,35 @@
+{
+  "schema": "qnx.chain-trace/v1",
+  "origin": "synthetic",
+  "run_id": "fixture-unknown",
+  "correlation_id": "event-1",
+  "clock_domain": "synthetic-monotonic-1",
+  "expected_ns": 0,
+  "global_budget_ns": 100000000,
+  "publication_budget_ns": 20000000,
+  "stages": [
+    {
+      "node_id": "lab:l1-conv-m1-presence1",
+      "correlation_id": "event-1",
+      "clock_domain": "synthetic-monotonic-1",
+      "received_ns": 0,
+      "finished_ns": 15000000,
+      "budget_ns": 20000000
+    },
+    {
+      "node_id": "lab:l1-conv-m1-plc",
+      "clock_domain": "synthetic-monotonic-1",
+      "received_ns": 15000000,
+      "finished_ns": 35000000,
+      "budget_ns": 30000000
+    },
+    {
+      "node_id": "lab:l1-conv-m1-drive",
+      "correlation_id": "event-1",
+      "clock_domain": "synthetic-monotonic-1",
+      "received_ns": 35000000,
+      "finished_ns": 55000000,
+      "budget_ns": 30000000
+    }
+  ]
+}

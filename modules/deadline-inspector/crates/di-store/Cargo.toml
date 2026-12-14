@@ -1,0 +1,10 @@
+[package]
+name = "di-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Local session store and metadata indexing"
+
+[lib]
+path = "src/lib.rs"

@@ -1,0 +1,12 @@
+Deadline Inspector for QNX
+Copyright 2026 Deadline Inspector contributors
+
+This software is an independent, open-source community project.
+It is not affiliated with, sponsored by, or endorsed by QNX or BlackBerry.
+
+"QNX" and related product names and marks are owned by their respective owners.
+This repository does not include or redistribute QNX SDP, binaries, target images,
+proprietary headers or libraries, firmware, or third-party confidential traces.
+
+See LICENSE for Apache License, Version 2.0, and THIRD_PARTY_NOTICES.md
+for information about external tools and dependencies.

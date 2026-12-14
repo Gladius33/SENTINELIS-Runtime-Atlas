@@ -1,0 +1,72 @@
+{
+  "schema": "deadline-inspector.qnx-ipc-summary.v1",
+  "observed_at": "2026-11-19",
+  "provenance": "QNX 8.0.0 real QEMU/KVM kernel capture; aggregated data only",
+  "environment": {
+    "qnx_release": "8.0.0",
+    "arch": "x86_64",
+    "kernel_version": "2.8.0",
+    "virtual_cpus": 2,
+    "traceprinter_version": "1.02",
+    "kernel_cycles_per_sec": 1497738392
+  },
+  "workload": {
+    "relative_deadline_ns": 2000000,
+    "period_ns": 10000000,
+    "cycles_per_run": 100,
+    "transport": "QNX MsgSend/MsgReceive/MsgReply"
+  },
+  "baseline": {
+    "server_work_us": 500,
+    "cycles": 100,
+    "misses": 0,
+    "mean_execution_ns": 546954.65,
+    "p50_execution_ns": 556486,
+    "p95_execution_ns": 570566,
+    "p99_execution_ns": 611277,
+    "max_execution_ns": 611425,
+    "mean_start_lag_ns": 909583.61,
+    "max_start_lag_ns": 969006,
+    "mean_lateness_ns": -543461.74,
+    "worst_lateness_ns": -455898,
+    "trace_lines": 233688,
+    "kernel_events": 88993,
+    "ipc_send_events": 2993,
+    "ipc_receive_events": 2993,
+    "ipc_reply_calls": 2781,
+    "ipc_error_calls": 212,
+    "control_buffers": 217,
+    "missing_buffer_sequences": 0
+  },
+  "degraded": {
+    "server_work_us": 3500,
+    "cycles": 100,
+    "misses": 100,
+    "mean_execution_ns": 3539068.97,
+    "p50_execution_ns": 3526106,
+    "p95_execution_ns": 3564702,
+    "p99_execution_ns": 3596917,
+    "max_execution_ns": 3612079,
+    "mean_start_lag_ns": 1003189.51,
+    "max_start_lag_ns": 1154765,
+    "mean_lateness_ns": 2542258.48,
+    "worst_lateness_ns": 2678172,
+    "trace_lines": 57259,
+    "kernel_events": 24725,
+    "ipc_send_events": 522,
+    "ipc_receive_events": 522,
+    "ipc_reply_calls": 452,
+    "ipc_error_calls": 70,
+    "control_buffers": 57,
+    "missing_buffer_sequences": 0
+  },
+  "difference": {
+    "miss_rate_delta_percentage_points": 100,
+    "mean_execution_delta_ns": 2992114.32
+  },
+  "limitations": [
+    "No per-event alignment between QNX kernel ticks and application monotonic timestamps",
+    "QEMU/KVM measurement is not a real-time certification or proven WCET",
+    "Kernel-event counts include other operating-system activity"
+  ]
+}

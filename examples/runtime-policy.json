@@ -1,0 +1,14 @@
+{
+  "epoch": 7,
+  "controller_a_type": 11,
+  "controller_b_type": 12,
+  "observer_type": 13,
+  "guard_type": 14,
+  "actuator_type": 15,
+  "budget_a": 70,
+  "budget_b": 70,
+  "shared_budget": 100,
+  "max_command": 10,
+  "freshness_ms": 50,
+  "grant_ms": 20
+}

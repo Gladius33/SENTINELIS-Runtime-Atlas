@@ -1,0 +1,58 @@
+{
+  "schema": "aegis.threat/v1",
+  "sector": "industrial",
+  "assets": [
+    {
+      "id": "sensor_a",
+      "role": "sensor",
+      "zone": "field",
+      "criticality": "high",
+      "health": "compromised"
+    },
+    {
+      "id": "controller_a",
+      "role": "controller",
+      "zone": "control",
+      "criticality": "critical",
+      "health": "healthy"
+    },
+    {
+      "id": "actuator_a",
+      "role": "actuator",
+      "zone": "field",
+      "criticality": "critical",
+      "health": "healthy"
+    },
+    {
+      "id": "controller_b",
+      "role": "controller",
+      "zone": "control",
+      "criticality": "critical",
+      "health": "healthy"
+    },
+    {
+      "id": "audit",
+      "role": "service",
+      "zone": "review",
+      "criticality": "medium",
+      "health": "healthy"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependent": "controller_a",
+      "prerequisite": "sensor_a",
+      "required": true
+    },
+    {
+      "dependent": "actuator_a",
+      "prerequisite": "controller_a",
+      "required": true
+    },
+    {
+      "dependent": "audit",
+      "prerequisite": "controller_a",
+      "required": false
+    }
+  ]
+}

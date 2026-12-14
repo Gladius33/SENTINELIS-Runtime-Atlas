@@ -1,0 +1,106 @@
+{
+  "schema": "aegis.workflow/v1",
+  "run_id": "industrial-demo",
+  "parallelism": 2,
+  "subjects": [
+    {
+      "id": "robot_a",
+      "kind": "robot",
+      "attributes": {
+        "integrity": "ok"
+      }
+    },
+    {
+      "id": "robot_b",
+      "kind": "robot",
+      "attributes": {
+        "integrity": "ok"
+      }
+    },
+    {
+      "id": "robot_c",
+      "kind": "robot",
+      "attributes": {
+        "integrity": "unknown"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "inspect",
+      "selector": {
+        "type": "all"
+      },
+      "action": {
+        "type": "simulate",
+        "default": {
+          "status": "success",
+          "semantic": "positive",
+          "duration_ms": 4
+        },
+        "overrides": {
+          "robot_b": [
+            {
+              "status": "success",
+              "semantic": "positive",
+              "duration_ms": 40
+            }
+          ],
+          "robot_c": [
+            {
+              "status": "failed",
+              "semantic": "unknown",
+              "duration_ms": 1
+            },
+            {
+              "status": "timeout",
+              "semantic": "unknown",
+              "duration_ms": 5
+            }
+          ]
+        }
+      },
+      "timeout_ms": 50,
+      "retries": 1
+    },
+    {
+      "id": "authorize_preview",
+      "selector": {
+        "type": "all"
+      },
+      "after": [
+        {
+          "task": "inspect",
+          "status": "success",
+          "semantic": "positive"
+        }
+      ],
+      "condition": {
+        "attribute": "integrity",
+        "equals": "ok"
+      },
+      "action": {
+        "type": "noop",
+        "duration_ms": 1
+      },
+      "timeout_ms": 5
+    },
+    {
+      "id": "isolate_preview",
+      "selector": {
+        "type": "all"
+      },
+      "after": [
+        {
+          "task": "inspect",
+          "status": "timeout"
+        }
+      ],
+      "action": {
+        "type": "noop",
+        "duration_ms": 1
+      },
+      "timeout_ms": 5
+    }
+  ]
+}

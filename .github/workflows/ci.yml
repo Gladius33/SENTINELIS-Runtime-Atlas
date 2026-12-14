@@ -1,0 +1,121 @@
+name: SENTINELIS Runtime Atlas host and studio CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+env:
+  RUSTFLAGS: '--cfg curve25519_dalek_backend="serial"'
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 scripts/check_boundary.py
+      - run: python3 scripts/audit_history.py
+      - run: sh -n collectors/qnx-inventory.sh
+      - run: python3 -m unittest discover -s tests
+      - run: cargo test --locked --workspace
+      - run: cargo test --locked --manifest-path modules/deadline-inspector/Cargo.toml
+      - run: cargo run --locked --release -p aegis-runtime --example benchmark
+      - run: python3 tests/verification_metrics.py
+      - run: python3 tests/deployment_e2e.py
+      - run: python3 tests/native_oracle_test.py
+      - run: sh -n qnx/runtime/campaign.sh
+      - run: sh -n scripts/qualify_host.sh
+      - run: cargo build --locked --release -p aegis-runtime-ffi
+      - run: python3 tests/runtime_abi.py
+      - run: sh -n qnx/runtime/build.sh
+      - run: python3 tests/contract_e2e.py
+      - run: sh -n scripts/launch_studio.sh
+      - run: python3 tests/rc_candidate_test.py
+      - run: python3 tests/sdk_alias_test.py
+      - run: python3 scripts/prepare_rc.py --help
+  lab-handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p "/tmp/aegis lab reports"
+          python3 scripts/prepare_rc.py --workspace "/tmp/aegis lab reports"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("/tmp/aegis lab reports")
+          reports=list(root.glob("aegis-rc-*/preparation.json"))
+          assert len(reports)==1
+          report=json.loads(reports[0].read_text())
+          assert report["host"]=="checks_completed"
+          assert report["native_build"]=="not_requested" and report["native_execution"]=="not_run"
+          assert report["discovery"]=="not_requested" and report["activation"] is False
+          assert (reports[0].parent/"host/HOST-CHECKS-COMPLETE.txt").is_file()
+          print("G10 handoff: host preparation completed; no guest contact or activation")
+          PY
+  source-integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [host,studio,browser,supply-chain,lab-handoff]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_boundary.py
+      - run: |
+          test -s LICENSE && test -s NOTICE && test -s THIRD_PARTY_NOTICES.md
+          test -s modules/deadline-inspector/LICENSE && test -s modules/deadline-inspector/NOTICE
+          test -s docs/codelab/conveyor.md && test -s examples/conveyor.synthetic.json
+      - run: python3 scripts/package_candidate.py --output /tmp/aegis-candidate
+  supply-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/dependency_review.py --output qualification
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - run: node --test ../modules/deadline-inspector/tests/ui/*.test.js chain-analysis.test.cjs tests/*.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: cargo build --locked -p aegis-core
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: studio
+      - run: npm run build
+        working-directory: studio
+      - run: npx playwright install --with-deps chromium
+        working-directory: studio
+      - run: node tests/discovery-browser.mjs
+        working-directory: studio

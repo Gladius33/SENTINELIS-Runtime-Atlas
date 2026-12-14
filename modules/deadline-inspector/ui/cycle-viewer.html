@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Deadline Inspector | Cycle Evidence</title>
+  <style>
+    :root{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b1220;color:#e5eef6}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b3745,transparent 52%),#0b1220;min-height:100vh}
+    main{max-width:1230px;margin:auto;padding:36px 24px 75px}
+    a{color:#75d8c8;text-decoration:none}a:hover{text-decoration:underline}
+    nav{font-size:12px;color:#9fb7c8;margin-bottom:28px}
+    header{display:flex;justify-content:space-between;gap:24px;align-items:start;margin-bottom:24px}
+    .eyebrow{font-weight:800;font-size:11px;letter-spacing:.15em;color:#70b8c7;text-transform:uppercase}
+    h1{font-size:clamp(26px,4vw,41px);margin:7px 0 4px;letter-spacing:-.04em}
+    .intro{max-width:750px;color:#9bb1c3;line-height:1.7;font-size:14px}
+    .status{padding:9px 14px;border-radius:50px;font-weight:750;font-size:12px;white-space:nowrap;border:1px solid #344c61;background:#15293a;color:#a4dfd8}
+    .status.candidate{color:#f6ca8a;background:#312719;border-color:#705439}
+    .panel{background:#121f30;border:1px solid #273c51;border-radius:16px;margin-bottom:18px;overflow:hidden;box-shadow:0 12px 28px #02050b22}
+    .upload{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:21px}
+    .file-btn{background:#2cc8b1;color:#081b20;border-radius:10px;font-weight:750;padding:11px 16px;cursor:pointer}
+    .file-btn:hover{background:#61e1ce}
+    input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+    .upload-info{color:#9ab0c5;overflow-wrap:anywhere}
+    .notice{padding:13px 17px;background:#1c3342;border-left:3px solid #43c6b7;border-radius:6px;color:#bed6e3;font-size:12px;line-height:1.65;margin:20px 0}
+    .notice.warning{border-color:#c79850;background:#322919;color:#f5d7a4}
+    .error{color:#ffcfbf;background:#3b2224;margin:0 20px 20px;padding:12px 15px;border-radius:8px;display:none}
+    .error.show{display:block}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:21px 0}
+    .card{background:#121f30;border:1px solid #273c51;border-radius:13px;padding:18px}
+    .card small{color:#9ab0c5;display:block;margin-bottom:7px;font-size:12px}
+    .card strong{font-size:27px;letter-spacing:-.04em;display:block}
+    .card em{color:#7b98af;font-style:normal;font-size:11px}
+    .success{color:#5be0c4}.alert{color:#ffb08e}
+    .section-title{padding:19px 21px 0;margin:0;font-size:17px}
+    .subnote{font-size:12px;color:#96aec3;padding:3px 21px 10px}
+    .chart{padding:12px 20px 20px;max-height:330px;overflow-y:auto}
+    .chart-row{display:grid;grid-template-columns:70px 1fr 92px;align-items:center;gap:12px;margin:7px 0}
+    .chart-row label{font-size:12px;color:#a1bad0;text-align:right}
+    .track{height:16px;border-radius:4px;background:#23364a;position:relative;overflow:visible}
+    .lag,.exec{height:100%;display:inline-block;vertical-align:top}
+    .lag{background:#5385b1}.exec{background:#2abda8}.miss .exec{background:#df8163}
+    .deadline{position:absolute;top:-2px;bottom:-2px;width:2px;background:#f9d68b;pointer-events:none}
+    .chart-row small{font-size:11px;color:#bacddd;text-align:right}
+    .legend{display:flex;gap:16px;flex-wrap:wrap;padding:0 21px 19px;color:#a4b9ca;font-size:11px}
+    .key{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+    .bar-lag{background:#5385b1}.bar-exec{background:#2abda8}.bar-miss{background:#df8163}.bar-deadline{background:#f9d68b}
+    .filters{padding:18px 20px;display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+    input[type=search]{background:#0b1726;color:#e5eef6;border:1px solid #3d5368;padding:10px 13px;border-radius:9px;min-width:200px;flex:1}
+    .filters label{color:#afc6d8;display:flex;gap:7px;align-items:center}
+    #count{font-size:12px;color:#8faabd}
+    .table-wrap{max-height:500px;overflow:auto}
+    table{border-collapse:collapse;width:100%;min-width:810px;font-size:12px;font-variant-numeric:tabular-nums}
+    th{position:sticky;top:0;padding:12px 16px;background:#1d2e43;color:#a7bfd0;text-align:left}
+    td{padding:11px 16px;border-bottom:1px solid #25374a}
+    tbody tr:hover,tbody tr.selected{background:#1b3a47;cursor:pointer}
+    .good{color:#57dab9}.bad{color:#ffad90}.muted{color:#91aabd}
+    .detail{padding:19px 22px}.detail dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:0}
+    .activity-title{font-size:15px;margin:23px 0 8px}
+    .state-track{display:flex;width:100%;height:18px;border-radius:6px;overflow:hidden;background:#34465b;margin:13px 0}
+    .state-running{background:#32c49e}.state-ready{background:#e6a44c}
+    .state-blocked{background:#ae78d1}.state-unobserved{background:#71859a}
+    .state-evidence{max-height:220px;overflow-y:auto;padding:5px 13px;background:#0e1928;border-radius:8px;margin-bottom:14px;font:12px ui-monospace,monospace}
+    .state-evidence p{padding:4px 0;color:#a7bdd0}
+    .detail dt{color:#90aabd;font-size:11px}.detail dd{margin:4px 0;color:#eaf5fb;font-size:13px;overflow-wrap:anywhere}
+    footer{font-size:12px;color:#7f9aad;line-height:1.8;margin-top:26px}
+    [hidden]{display:none!important}
+    @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.detail dl{grid-template-columns:repeat(2,minmax(0,1fr))}header{flex-direction:column}}
+    @media(max-width:460px){main{padding:20px 12px}.detail dl{grid-template-columns:1fr}.chart-row{grid-template-columns:42px 1fr 70px;gap:5px}}
+  </style>
+  <script src="./demo-samples.js" defer></script>
+<script src="./cycle-viewer.js" defer></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Product sections"><a href="./workbench.html">Timeline</a> · <a href="./compare-viewer.html">Before / after summary</a> · <strong>Single-run evidence</strong> · <a href="./index.html">IPC explorer</a></nav>
+  <header>
+    <div>
+      <div class="eyebrow">Deadline Inspector for QNX · Local analysis</div>
+      <h1>Per-cycle evidence</h1>
+      <p class="intro">Explore application deadlines alongside associated QNX kernel IPC events. A sequence-based candidate is not a proven correlation. Explicit ClockCycles brackets establish a stronger identity, but not a causal diagnosis.</p>
+    </div>
+    <span id="status" class="status">NO FILE LOADED</span>
+  </header>
+  <div class="panel">
+    <div class="upload">
+      <label class="file-btn" for="file">Open cycle-match JSON
+        <input id="file" type="file" accept=".json,application/json">
+      </label>
+      <span id="file-label" class="upload-info">Use a JSON generated by <code>di cycle-match</code>.</span>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+  </div>
+  <section id="dashboard" hidden>
+    <p id="confidence" class="notice warning"></p>
+    <div class="cards">
+      <div class="card"><small>Associated cycles</small><strong id="total">—</strong><em>With source event references</em></div>
+      <div class="card"><small>Missed deadlines</small><strong id="misses">—</strong><em>Observed by application</em></div>
+      <div class="card"><small>Declared deadline</small><strong id="deadline">—</strong><em>Application contract</em></div>
+      <div class="card"><small>Maximum duration disagreement</small><strong id="disagreement">—</strong><em>Kernel reply entry vs application</em></div>
+    </div>
+    <section class="panel">
+      <h2 class="section-title">Observed time from planned start</h2>
+      <p class="subnote">Blue: wake-up lag. Green/red: synchronous call execution. Golden marker: declared relative deadline. These bars come from the application CSV, not from a synchronized kernel timeline.</p>
+      <div id="chart" class="chart"></div>
+      <div class="legend">
+        <span><i class="key bar-lag"></i>Start lag</span>
+        <span><i class="key bar-exec"></i>MsgSend duration</span>
+        <span><i class="key bar-miss"></i>Missed deadline</span>
+        <span><i class="key bar-deadline"></i>Deadline</span>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="section-title">Cycle-to-event candidates</h2>
+      <div class="filters">
+        <input id="search" type="search" aria-label="Search cycle number, rcvid or trace line" placeholder="Search cycle, rcvid or source line">
+        <label><input id="missed-only" type="checkbox"> Missed deadlines only</label>
+        <span id="count"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cycle</th><th>Deadline</th><th>Start lag</th><th>Application call</th><th>Kernel send→reply</th><th>Server RUNNING</th><th>Server READY</th><th>Difference</th><th>Trace lines</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="section-title">Source evidence and server scheduling states</h2>
+      <div id="detail" class="detail"><p class="muted">Select a cycle above to inspect its kernel event references.</p></div>
+    </section>
+  </section>
+  <footer>Offline, no telemetry, no CDN and no automatic uploads. Reported reply-call entry is not proof of delivery, and matching a cycle is not proof of the reason a deadline was missed. QEMU/KVM results are not formal worst-case execution-time guarantees.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+[package]
+name = "di-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Deadline Inspector offline QNX timing and trace analysis CLI"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.157"
+di-model = { path = "../di-model" }
+di-diagnostics = { path = "../di-diagnostics" }
+di-trace-adapter = { path = "../di-trace-adapter" }
+di-correlator = { path = "../di-correlator" }
+
+[[bin]]
+name = "di"
+path = "src/main.rs"
